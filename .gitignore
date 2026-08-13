@@ -1,0 +1,8 @@
+node_modules/
+dist/
+
+# Real TopServ sample data — contains real customer names, VINs, and
+# invoice amounts from an actual branch. This repo is public; do not
+# commit these. Tests that need them expect the same 6 files (see
+# src/lib/topserv/__tests__/fixtures.ts) placed locally at this path.
+test/fixtures/co01b/

@@ -1,0 +1,19 @@
+{
+  "name": "nippon-toyota-loyalty",
+  "version": "0.1.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "simulate": "tsc && node dist/scripts/simulate.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "typescript": "^6.0.3",
+    "vitest": "^2.0.5"
+  },
+  "dependencies": {
+    "xlsx": "^0.18.5"
+  }
+}
