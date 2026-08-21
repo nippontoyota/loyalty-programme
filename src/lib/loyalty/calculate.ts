@@ -58,9 +58,20 @@ export class RuleConflictError extends Error {
   }
 }
 
+export interface CalculatePointsOptions {
+  // Real tier multiplier from src/lib/loyalty/tier.ts, computed against
+  // the customer's qualifying spend. When omitted, falls back to the
+  // rule's fixed default (1.0 today) — this is the same no-op behavior
+  // this pipeline has always had, now overridable rather than replaced,
+  // per this file's header comment on why the stage must not be
+  // restructured.
+  tierMultiplierOverride?: number;
+}
+
 export function calculatePoints(
   txn: Transaction,
-  rules: LoyaltyRule[]
+  rules: LoyaltyRule[],
+  options: CalculatePointsOptions = {}
 ): CalculationResult {
   if (txn.status !== 'posted') {
     return notEligible(`Transaction status is '${txn.status}', not 'posted'.`);
@@ -88,7 +99,7 @@ export function calculatePoints(
 
   const basePoints = computeBasePoints(txn, rule);
 
-  const tierMultiplier = rule.defaultTierMultiplier;
+  const tierMultiplier = options.tierMultiplierOverride ?? rule.defaultTierMultiplier;
   const campaignMultiplier = rule.defaultCampaignMultiplier;
 
   const finalPoints = Math.floor(basePoints * tierMultiplier * campaignMultiplier);

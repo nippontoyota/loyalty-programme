@@ -60,6 +60,12 @@ export type LedgerMovementType =
   | 'adjustment'
   | 'reversal';
 
+export interface LedgerEntryMetadata {
+  basePoints: number;
+  tierMultiplier: number;
+  campaignMultiplier: number;
+}
+
 export interface LedgerEntry {
   customerId: string;
   transactionId: string | null;
@@ -68,6 +74,7 @@ export interface LedgerEntry {
   ruleId: string | null;
   ruleVersion: number | null;
   description: string;
+  metadata?: LedgerEntryMetadata;
 }
 
 export interface CalculationResult {

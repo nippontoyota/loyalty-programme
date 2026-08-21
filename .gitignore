@@ -1,5 +1,7 @@
 node_modules/
 dist/
+.env
+.env.local
 
 # Real TopServ sample data — contains real customer names, VINs, and
 # invoice amounts from an actual branch. This repo is public; do not

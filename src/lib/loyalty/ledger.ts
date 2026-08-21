@@ -24,5 +24,10 @@ export function buildLedgerEntry(
     ruleId: result.ruleId,
     ruleVersion: result.ruleVersion,
     description: `Earned via ${txn.transactionType} (rule v${result.ruleVersion})`,
+    metadata: {
+      basePoints: result.breakdown.basePoints,
+      tierMultiplier: result.breakdown.tierMultiplier,
+      campaignMultiplier: result.breakdown.campaignMultiplier,
+    },
   };
 }
